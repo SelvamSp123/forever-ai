@@ -98,3 +98,4 @@ forever-ai/
 - Edit timeline events in `components/Timeline.tsx`
 - Update pricing in `components/Pricing.tsx`
 - Modify colors in `app/globals.css` (CSS variables)
+# forever-ai
