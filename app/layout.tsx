@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { AuthProvider } from "@/context/AuthContext";
-import { StoryProvider } from "@/context/StoryContext";
+import Providers from "./providers";
 
 export const metadata: Metadata = {
   title: "ForeverAI – Romantic Proposal & Wedding SaaS",
@@ -25,11 +24,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <AuthProvider>
-          <StoryProvider>
-            {children}
-          </StoryProvider>
-        </AuthProvider>
+        <Providers>
+          {children}
+        </Providers>
       </body>
     </html>
   );

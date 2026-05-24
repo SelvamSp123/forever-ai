@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useAuth } from "@/context/AuthContext";
+import { useSession, signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
 interface NavbarProps { onOpenModal: () => void; }
@@ -14,7 +14,8 @@ const links = [
 ];
 
 export default function Navbar({ onOpenModal }: NavbarProps) {
-  const { user, logout } = useAuth();
+  const { data: session } = useSession();
+  const user = session?.user;
   const router = useRouter();
   const [active, setActive] = useState("");
   const [scrolled, setScrolled] = useState(false);
@@ -73,9 +74,9 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
           <button onClick={() => setShowMenu(!showMenu)}
             style={{ display: "flex", alignItems: "center", gap: "0.6rem", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,45,120,0.35)", borderRadius: "50px", padding: "0.45rem 1.1rem", cursor: "none", color: "#fff", fontSize: "0.85rem", transition: "all 0.3s" }}>
             <span style={{ width: 28, height: 28, borderRadius: "50%", background: "linear-gradient(135deg,#ff2d78,#b224ef)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.75rem", fontWeight: 700, flexShrink: 0 }}>
-              {user.name.charAt(0).toUpperCase()}
+              {user.name?.charAt(0).toUpperCase() || "?"}
             </span>
-            <span style={{ maxWidth: 100, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{user.name}</span>
+            <span style={{ maxWidth: 100, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{user.name || "User"}</span>
             <span style={{ fontSize: "0.6rem", color: "rgba(255,255,255,0.4)" }}>▾</span>
           </button>
 
@@ -104,7 +105,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                   </button>
                 ))}
                 {/* Logout */}
-                <button onClick={() => { logout(); setShowMenu(false); router.push("/"); }}
+                <button onClick={() => { signOut(); setShowMenu(false); router.push("/"); }}
                   style={{ width: "100%", textAlign: "left", padding: "0.75rem 1.2rem", background: "none", border: "none", borderTop: "1px solid rgba(255,255,255,0.07)", color: "#ff2d78", fontSize: "0.85rem", cursor: "none", transition: "all 0.2s", display: "flex", alignItems: "center", gap: "0.6rem", fontFamily: "'Space Grotesk',sans-serif" }}
                   onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(255,45,120,0.08)")}
                   onMouseLeave={(e) => (e.currentTarget.style.background = "none")}>
